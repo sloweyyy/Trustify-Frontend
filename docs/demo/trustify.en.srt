@@ -1,0 +1,44 @@
+1
+00:00:00,170 --> 00:00:04,680
+Use a sample form to let someone
+collect your diploma for you.
+
+2
+00:00:04,970 --> 00:00:09,480
+Submit the sample form.
+Trustify assigns it HS-1026.
+
+3
+00:00:09,770 --> 00:00:14,280
+Switch to the notary view. Accept
+HS-1026 and request a signature.
+
+4
+00:00:14,570 --> 00:00:19,080
+Switch back to the applicant.
+Draw a few strokes and save.
+
+5
+00:00:19,370 --> 00:00:23,880
+Simulate the fee payment.
+No money changes hands.
+
+6
+00:00:24,170 --> 00:00:28,680
+Open HS-1026 in the wallet.
+Download the sample and check it.
+
+7
+00:00:28,970 --> 00:00:33,480
+The original matches. Change Anh
+to Ánh and the check fails.
+
+8
+00:00:33,770 --> 00:00:38,280
+Four of seven requests are complete.
+Three documents are in the wallet.
+
+9
+00:00:38,570 --> 00:00:43,080
+Open it once online. Then explore
+all three roles offline.
