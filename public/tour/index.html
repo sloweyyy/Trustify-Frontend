@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trustify · Hành trình một hồ sơ công chứng</title>
+  <meta name="description" content="Xem cách gửi hồ sơ ủy quyền, ký thử và kiểm tra tệp trong ví tài liệu của Trustify.">
+  <meta property="og:image" content="https://trustify-notary.vercel.app/tour/poster.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    @font-face { font-family: BeVietnam; src: url(/pitch/fonts/BeVietnamPro-Regular.ttf); font-display: swap; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #faf8f5; color: #24262b; font: 1rem/1.6 BeVietnam, Arial, sans-serif; }
+    main { width: min(1120px, 93%, max(700px, 132vh)); margin: auto; padding-bottom: 32px; }
+    header, footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 16px 0; }
+    a { display: inline-flex; align-items: center; min-height: 48px; color: #87172d; text-underline-offset: 4px; }
+    a:focus-visible, video:focus-visible { outline: 3px solid #245c9a; outline-offset: 4px; }
+    .try { background: #aa1d39; color: white; border-radius: 8px; padding: 10px 19px; text-decoration: none; }
+    .try:hover { background: #87172d; }
+    h1 { margin: .35em 0; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.35; }
+    p { margin: 0 0 20px; color: #5d6068; }
+    video { display: block; background: #510c20; width: 100%; aspect-ratio: 16/9; border-radius: 14px; box-shadow: 0 10px 28px #510c201c; }
+    details { border-top: 1px solid #dbd7d2; padding: 8px 0; }
+    summary { cursor: pointer; color: #87172d; line-height: 48px; }
+    li { margin-bottom: 8px; }
+    @media(max-width: 600px) { header img { width: 115px; } .try { padding: 8px 12px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/"><img src="/brand/logo-color.svg" width="160" alt="Trustify"></a>
+      <a class="try" href="/?offline">Mở bản dùng thử</a>
+    </header>
+    <h1>Ủy quyền nhận bằng tốt nghiệp</h1>
+    <p>Trong 43 giây, theo dõi hồ sơ mẫu HS-1026 từ lúc gửi đến khi đối chiếu tệp trong ví tài liệu.</p>
+    <video controls playsinline preload="metadata" poster="/tour/poster.jpg" aria-label="Hướng dẫn dùng thử Trustify">
+      <source src="/tour/trustify.mp4" type="video/mp4">
+      <track kind="subtitles" src="/tour/trustify.vi.vtt" srclang="vi" label="Tiếng Việt" default>
+      <track kind="subtitles" src="/tour/trustify.en.vtt" srclang="en" label="English">
+      <a href="/tour/trustify.mp4">Tải video</a>
+    </video>
+    <footer>
+      <span>Phụ đề tiếng Việt và tiếng Anh</span>
+      <a href="/tour/trustify.mp4" download>Tải video MP4 · 1080p</a>
+    </footer>
+    <p>Video sử dụng dữ liệu mẫu. Chữ ký, thanh toán và việc cấp chứng nhận đều được mô phỏng.</p>
+    <details lang="vi">
+      <summary>Nội dung video</summary>
+      <ol>
+        <li>Dùng hợp đồng mẫu để ủy quyền cho người khác nhận bằng tốt nghiệp.</li>
+        <li>Gửi hồ sơ mẫu để nhận mã HS-1026.</li>
+        <li>Chuyển sang vai trò công chứng viên. Tiếp nhận hồ sơ HS-1026 và yêu cầu ký số.</li>
+        <li>Quay lại vai trò cá nhân. Vẽ vài nét mẫu rồi lưu chữ ký.</li>
+        <li>Thanh toán thử 50.000 ₫. Bạn không bị trừ tiền.</li>
+        <li>Mở hồ sơ HS-1026 trong ví tài liệu. Tải tệp mẫu và đối chiếu.</li>
+        <li>Tệp gốc trùng khớp. Đổi Anh thành Ánh và kết quả sẽ khác.</li>
+        <li>Bốn trong bảy hồ sơ đã hoàn tất. Ba tài liệu đã có trong ví.</li>
+        <li>Mở lần đầu khi có mạng. Sau đó, thử cả ba vai trò ngoại tuyến.</li>
+      </ol>
+    </details>
+    <details lang="en">
+      <summary>English transcript</summary>
+      <ol>
+        <li>Use a sample form to let someone collect your diploma for you.</li>
+        <li>Submit the sample form. Trustify assigns it HS-1026.</li>
+        <li>Switch to the notary view. Accept HS-1026 and request a signature.</li>
+        <li>Switch back to the applicant. Draw a few strokes and save.</li>
+        <li>Simulate the fee payment. No money changes hands.</li>
+        <li>Open HS-1026 in the wallet. Download the sample and check it.</li>
+        <li>The original matches. Change Anh to Ánh and the check fails.</li>
+        <li>Four of seven requests are complete. Three documents are in the wallet.</li>
+        <li>Open it once online. Then explore all three roles offline.</li>
+      </ol>
+    </details>
+  </main>
+</body>
+</html>

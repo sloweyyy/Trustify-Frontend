@@ -1,35 +1,48 @@
-<div align="center">
-
-<img src="docs/brand/logos/b-header-color.svg" alt="Trustify" height="56" />
-
-### Hồ sơ rõ ràng. An tâm từng bước.
-
-Online notarization (công chứng trực tuyến) for Vietnamese individuals, businesses and notary offices. Documents are reviewed by a notary, signed digitally and recorded on the Solana blockchain.
-
-[![CI](https://github.com/sloweyyy/Trustify-Frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/sloweyyy/Trustify-Frontend/actions/workflows/ci.yml)
-[![Live](https://img.shields.io/badge/live-trustify--notary.vercel.app-AA1D39)](https://trustify-notary.vercel.app)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-
-**[Try without signing in](https://trustify-notary.vercel.app/?offline)** · **[Live app](https://trustify-notary.vercel.app)** · **[Backend](https://github.com/sloweyyy/Trustify-Backend)** · **[Brand](docs/brand/brand-identity.md)** · **[Design system](docs/design-system.md)** · **[Pitch deck](https://trustify-notary.vercel.app/pitch/)**
-
-</div>
-
 <p align="center">
-  <img src="docs/design/screenshots/07/after-dashboard-desktop.png" alt="Notary overview" width="62%" />
-  &nbsp;
-  <img src="docs/design/screenshots/04/after-step3-review-mobile.png" alt="Create notarization request, review step on mobile" width="21%" />
+  <img src="docs/brand/logos/b-header-color.svg" alt="Trustify" height="56">
 </p>
 
-## Contents
+<p align="center">
+  <strong>Hồ sơ rõ ràng. An tâm từng bước.</strong>
+</p>
 
-- [What it does](#what-it-does)
-- [Try it](#try-it)
-- [Tech stack](#tech-stack)
-- [Getting started](#getting-started)
-- [Project structure](#project-structure)
-- [Design system](#design-system)
-- [Deployment and CI](#deployment-and-ci)
-- [Contributing](#contributing)
+<p align="center">
+  <a href="https://trustify-notary.vercel.app/?offline"><strong>Try without signing in</strong></a> ·
+  <a href="https://trustify-notary.vercel.app/tour/">Watch the 43-second tour</a> ·
+  <a href="https://trustify-notary.vercel.app/">Live app</a> ·
+  <a href="https://trustify-notary.vercel.app/pitch/">Pitch deck</a>
+</p>
+
+[![Animated preview of a Trustify sample request, notary review, signature and file comparison](docs/demo/trustify-preview.gif)](https://trustify-notary.vercel.app/tour/)
+
+# Trustify
+
+Trustify is a Vietnamese online notarization prototype. Applicants prepare a request, a notary reviews it, and both can follow the same record through signing and delivery. The live app keeps files in private storage and records a file fingerprint on Solana devnet.
+
+[![CI](https://github.com/sloweyyy/Trustify-Frontend/actions/workflows/ci.yml/badge.svg)](https://github.com/sloweyyy/Trustify-Frontend/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+## Who can pick up your diploma?
+
+The [video tour](https://trustify-notary.vercel.app/tour/) follows one sample authorization to collect a diploma. At [00:29](https://trustify-notary.vercel.app/tour/trustify.mp4#t=29), changing **Anh** to **Ánh** makes the file comparison fail. You can run the same check in your browser.
+
+[Download the 1080p video](https://trustify-notary.vercel.app/tour/trustify.mp4) · [English subtitles](docs/demo/trustify.en.srt) · [Phụ đề tiếng Việt](docs/demo/trustify.vi.srt) · [Project story](https://slowey.dev/blog/trustify-from-course-project-to-hackathon-winner)
+
+### Follow along
+
+Open the **[interactive demo](https://trustify-notary.vercel.app/?offline)**. A fresh workspace has six sample requests. The next one gets the number **HS-1026**.
+
+1. **Submit.** Choose **Tạo hồ sơ**. Keep **Hợp đồng ủy quyền** selected and choose **Gửi hồ sơ mẫu**.
+2. **Review.** Choose **Chuyển sang công chứng viên**, then **Tiếp nhận hồ sơ** and **Yêu cầu ký số**.
+3. **Sign and pay.** Switch back with **Chuyển sang cá nhân**. Choose **Tự vẽ chữ ký**, draw a few practice strokes and save. Select **Thanh toán thử** to simulate the 50,000 VND fee.
+4. **Check the file.** Open **Xem ví tài liệu** and select **HS-1026**. Download the sample with **Tải tệp mẫu**. Choose **Chọn tệp đối chiếu** to check the original, then try an edited copy.
+5. **See the totals.** Open **Quản trị viên**. Four of the seven requests are complete. Three have reached the wallet.
+
+Signing, payment and NFT issuance are simulated. The SHA-256 comparison runs locally. It checks whether the file matches the sample and cannot establish legal validity.
+
+### Present without a connection
+
+Open the demo online once. Wait for **Sẵn sàng dùng ngoại tuyến** at the bottom, then reopen the same link in that browser. **Đặt lại bản dùng thử** restores the six samples. Only sample state is saved under `trustify.demo.v1`. The video is separate. Download the MP4 before presenting offline.
 
 ## What it does
 
@@ -42,15 +55,9 @@ Online notarization (công chứng trực tuyến) for Vietnamese individuals, b
 
 Every hồ sơ moves through the same lifecycle, shown with the same labels everywhere:
 
-**Chờ xử lý → Đang xử lý → Chờ ký số → Hoàn tất** (or **Bị từ chối**). After payment, the notarized document is minted as an NFT and appears in the user's ví tài liệu.
+**Chờ xử lý → Đang xử lý → Chờ ký số → Hoàn tất** (or **Bị từ chối**). After payment, the live app can issue an NFT referencing the file fingerprint. The record appears in **Ví tài liệu**.
 
-## Try it
-
-Open the **[interactive demo](https://trustify-notary.vercel.app/?offline)**. Choose **Ký thử** to sign a sample, simulate payment and check a downloaded file. Or choose **Tạo hồ sơ** and switch roles to review the same request as a notary. The administrator sees the updated counts and fees.
-
-The demo needs one online visit. Wait for **Sẵn sàng dùng ngoại tuyến** at the bottom, then reopen the same link in that browser. **Đặt lại bản dùng thử** restores the six original samples. Signing, payments and NFT issuance are simulated. File comparison runs locally using SHA-256. Only sample record state is saved, under `trustify.demo.v1`. No account, wallet or backend connection is required.
-
-For local offline testing, serve the production `build/` directory on localhost after `CI=false npm run build`. The postbuild step generates a versioned service worker from the compiled entry files. It only provides offline navigation for `/?offline`. The development server skips service worker registration.
+## Try the live app
 
 The QA environment is live at **https://trustify-notary.vercel.app**. The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
 
@@ -74,7 +81,7 @@ The QA environment is live at **https://trustify-notary.vercel.app**. The API ru
 
 ## Getting started
 
-**Requirements:** Node.js 20 and a running [Trustify backend](https://github.com/sloweyyy/Trustify-Backend), local or the hosted QA API.
+Use Node.js 20. Only the live workflow needs the [Trustify backend](https://github.com/sloweyyy/Trustify-Backend).
 
 ```bash
 git clone https://github.com/sloweyyy/Trustify-Frontend.git
@@ -84,7 +91,9 @@ cp .env.example .env
 npm start            # http://localhost:3000
 ```
 
-Set the backend URL in `.env`. It must include `/v1` and have no trailing slash:
+Open [localhost:3000/?offline](http://localhost:3000/?offline) for the sample workspace. To test offline reloads, serve the production `build/` directory on localhost. The postbuild script generates the demo service worker. The development server skips registration.
+
+For live requests, set the backend URL in `.env` with `/v1` and no trailing slash.
 
 ```bash
 # Local backend (run it on a port other than 3000, e.g. PORT=3100)
@@ -106,6 +115,7 @@ REACT_APP_API_BASE_URL=https://trustify-api-ar4i.onrender.com/v1
 ```
 src/
 ├── App.js                # Routes, theme provider, app shell
+├── demo/                 # Local sample records, role views and file check
 ├── components/           # Shared UI (shell, dialogs, cards, status chips, signature pad…)
 │   └── shared/           # Design-system primitives: DocumentStatusChip, PageFeedback, SignaturePad…
 ├── pages/                # Screens by area: admin/, notary/, services/ (user), signin/, static/…
@@ -114,7 +124,9 @@ src/
 ├── config/theme/         # Design tokens (tokens.json) and MUI v6 overrides
 ├── routes/               # Public/private/payment route guards
 └── utils/                # Constants, documentStatus, formatVnd…
+public/tour/              # Video player, MP4 and WebVTT subtitles
 docs/
+├── demo/                 # Animated preview and downloadable subtitles
 ├── brand/                # Brand identity, approved logo B, audit
 ├── design-system.md      # Tokens, components, screen specs
 └── design/               # Revamp progress log and before/after screenshots
