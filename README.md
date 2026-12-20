@@ -7,13 +7,14 @@
 </p>
 
 <p align="center">
-  <a href="https://trustify-notary.vercel.app/?offline"><strong>Try without signing in</strong></a> ·
-  <a href="https://trustify-notary.vercel.app/tour/">Watch the 43-second tour</a> ·
-  <a href="https://trustify-notary.vercel.app/">Live app</a> ·
-  <a href="https://trustify-notary.vercel.app/pitch/">Pitch deck</a>
+  <a href="https://trustify.slowey.dev/?offline"><strong>Try without signing in</strong></a> ·
+  <a href="https://trustify.slowey.dev/tour/">Watch the 43-second tour</a> ·
+  <a href="https://www.behance.net/gallery/260223923/Trustify-Vietnamese-Notarization-Web-Mobile">Behance case study</a> ·
+  <a href="https://trustify.slowey.dev/">Live app</a> ·
+  <a href="https://trustify.slowey.dev/pitch/">Pitch deck</a>
 </p>
 
-[![Animated preview of a Trustify sample request, notary review, signature and file comparison](docs/demo/trustify-preview.gif)](https://trustify-notary.vercel.app/tour/)
+[![Animated preview of a Trustify sample request, notary review, signature and file comparison](docs/demo/trustify-preview.gif)](https://trustify.slowey.dev/tour/)
 
 # Trustify
 
@@ -24,13 +25,13 @@ Trustify is a Vietnamese online notarization prototype. Applicants prepare a req
 
 ## Who can pick up your diploma?
 
-The [video tour](https://trustify-notary.vercel.app/tour/) follows one sample authorization to collect a diploma. At [00:29](https://trustify-notary.vercel.app/tour/trustify.mp4#t=29), changing **Anh** to **Ánh** makes the file comparison fail. You can run the same check in your browser.
+The [video tour](https://trustify.slowey.dev/tour/) follows one sample authorization to collect a diploma. At [00:29](https://trustify.slowey.dev/tour/trustify.mp4#t=29), changing **Anh** to **Ánh** makes the file comparison fail. You can run the same check in your browser.
 
-[Download the 1080p video](https://trustify-notary.vercel.app/tour/trustify.mp4) · [English subtitles](docs/demo/trustify.en.srt) · [Phụ đề tiếng Việt](docs/demo/trustify.vi.srt) · [Project story](https://slowey.dev/blog/trustify-from-course-project-to-hackathon-winner)
+[Download the 1080p video](https://trustify.slowey.dev/tour/trustify.mp4) · [English subtitles](docs/demo/trustify.en.srt) · [Phụ đề tiếng Việt](docs/demo/trustify.vi.srt) · [Project story](https://slowey.dev/blog/trustify-from-course-project-to-hackathon-winner)
 
 ### Follow along
 
-Open the **[interactive demo](https://trustify-notary.vercel.app/?offline)**. A fresh workspace has six sample requests. The next one gets the number **HS-1026**.
+Open the **[interactive demo](https://trustify.slowey.dev/?offline)**. A fresh workspace has six sample requests. The next one gets the number **HS-1026**.
 
 1. **Submit.** Choose **Tạo hồ sơ**. Keep **Hợp đồng ủy quyền** selected and choose **Gửi hồ sơ mẫu**.
 2. **Review.** Choose **Chuyển sang công chứng viên**, then **Tiếp nhận hồ sơ** and **Yêu cầu ký số**.
@@ -59,7 +60,7 @@ Every hồ sơ moves through the same lifecycle, shown with the same labels ever
 
 ## Try the live app
 
-The QA environment is live at **https://trustify-notary.vercel.app**. The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
+The QA environment is live at **https://trustify.slowey.dev**. The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
 
 | Role | Email | Password |
 |---|---|---|
@@ -134,7 +135,9 @@ docs/
 
 ## Design system
 
-The UI follows an approved brand and design system built for Vietnamese users: plain Vietnamese labels, one primary action per screen, step-by-step forms, and burgundy `#AA1D39` on warm neutrals.
+[![Trustify on Behance. The applicant’s mobile view and the notary’s review of a sample authorization.](docs/demo/trustify-case-study.jpg)](https://www.behance.net/gallery/260223923/Trustify-Vietnamese-Notarization-Web-Mobile)
+
+The [web and mobile case study](https://www.behance.net/gallery/260223923/Trustify-Vietnamese-Notarization-Web-Mobile) follows **HS-1026** from the applicant’s phone to the notary’s desk and back to **Ví tài liệu**. The request number stays visible as the next action changes from review to signing to file comparison.
 
 - **[Brand identity](docs/brand/brand-identity.md)**: positioning, voice (addressing users as "bạn"), logo, colour, typography.
 - **[Design system](docs/design-system.md)**: tokens, MUI component mapping, per-role screen specs, accessibility rules.
