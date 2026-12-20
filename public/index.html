@@ -45,8 +45,14 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-  <script defer async client-code="KA-1959631-1"
-    src="https://static.katalon.com/libs/traffic-agent/v1/traffic-agent.min.js"></script>
+  <script>
+    if (!(location.pathname === '/' && new URLSearchParams(location.search).has('offline'))) {
+      const agent = document.createElement('script');
+      agent.setAttribute('client-code', 'KA-1959631-1');
+      agent.src = 'https://static.katalon.com/libs/traffic-agent/v1/traffic-agent.min.js';
+      document.head.appendChild(agent);
+    }
+  </script>
   <title>Trustify</title>
 </head>
 

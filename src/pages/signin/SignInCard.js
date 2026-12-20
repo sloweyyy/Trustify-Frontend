@@ -13,7 +13,7 @@ import { toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import ForgotPasswordModal from './ForgotPasswordModal';
 import { GoogleIcon } from './CustomIcons';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
 import { userLogin } from '../../stores/actions/authAction';
 import { signInWithGoogle } from '../../services/auth.service';
@@ -39,7 +39,13 @@ export default function SignInCard() {
   const [showPassword, setShowPassword] = React.useState(false);
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  const { loading } = useSelector((state) => state.auth);
+  const [loading, setLoading] = React.useState(false);
+  const [slow, setSlow] = React.useState(false);
+  React.useEffect(() => {
+    if (!loading) return undefined;
+    const timer = window.setTimeout(() => setSlow(true), 3500);
+    return () => window.clearTimeout(timer);
+  }, [loading]);
 
   const handleClickShowPassword = () => {
     setShowPassword(!showPassword);
@@ -51,7 +57,8 @@ export default function SignInCard() {
 
   const handleSignIn = (e) => {
     e.preventDefault();
-    if (!validateInputs()) return;
+    if (loading || !validateInputs()) return;
+    setLoading(true);
 
     dispatch(userLogin({ email, password }))
       .unwrap()
@@ -62,6 +69,8 @@ export default function SignInCard() {
         }
       })
       .catch((status) => {
+        setLoading(false);
+        setSlow(false);
         if (status === 401) {
           toast.error('Sai tài khoản hoặc mật khẩu');
         } else {
@@ -112,7 +121,6 @@ export default function SignInCard() {
         }}
       >
         Đăng nhập
-        {loading && '...'}
       </Typography>
       <Box
         component="form"
@@ -205,11 +213,13 @@ export default function SignInCard() {
           </span>
         </Typography>
       </Box>
+      {slow && <Typography role="status" variant="body2">Máy chủ có thể mất khoảng một phút để khởi động. Bạn có thể mở bản dùng thử trong thẻ mới khi chờ.</Typography>}
       <Divider>hoặc</Divider>
       <Box sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
         <Button type="submit" fullWidth variant="outlined" onClick={() => signInWithGoogle()} startIcon={<GoogleIcon />}>
           Đăng nhập với Google
         </Button>
+        <Button fullWidth href="/?offline" target={loading ? '_blank' : undefined} rel="noopener">Dùng thử không cần đăng nhập</Button>
       </Box>
     </Card>
   );

@@ -10,7 +10,7 @@ Online notarization (công chứng trực tuyến) for Vietnamese individuals, b
 [![Live](https://img.shields.io/badge/live-trustify--notary.vercel.app-AA1D39)](https://trustify-notary.vercel.app)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**[Live app](https://trustify-notary.vercel.app)** · **[Backend](https://github.com/sloweyyy/Trustify-Backend)** · **[Brand](docs/brand/brand-identity.md)** · **[Design system](docs/design-system.md)** · **[Pitch deck](https://www.canva.com/design/DAGnFWahmVs/YdtYLPQEpEvYkGgjJCtqpg/view)**
+**[Try without signing in](https://trustify-notary.vercel.app/?offline)** · **[Live app](https://trustify-notary.vercel.app)** · **[Backend](https://github.com/sloweyyy/Trustify-Backend)** · **[Brand](docs/brand/brand-identity.md)** · **[Design system](docs/design-system.md)** · **[Pitch deck](https://trustify-notary.vercel.app/pitch/)**
 
 </div>
 
@@ -46,6 +46,12 @@ Every hồ sơ moves through the same lifecycle, shown with the same labels ever
 
 ## Try it
 
+Open the **[interactive demo](https://trustify-notary.vercel.app/?offline)**. Choose **Ký thử** to sign a sample, simulate payment and check a downloaded file. Or choose **Tạo hồ sơ** and switch roles to review the same request as a notary. The administrator sees the updated counts and fees.
+
+The demo needs one online visit. Wait for **Sẵn sàng dùng ngoại tuyến** at the bottom, then reopen the same link in that browser. **Đặt lại bản dùng thử** restores the six original samples. Signing, payments and NFT issuance are simulated. File comparison runs locally using SHA-256. Only sample record state is saved, under `trustify.demo.v1`. No account, wallet or backend connection is required.
+
+For local offline testing, serve the production `build/` directory on localhost after `CI=false npm run build`. The postbuild step generates a versioned service worker from the compiled entry files. It only provides offline navigation for `/?offline`. The development server skips service worker registration.
+
 The QA environment is live at **https://trustify-notary.vercel.app**. The API runs on a free plan and sleeps when idle, so the first request can take about a minute.
 
 | Role | Email | Password |
@@ -54,7 +60,7 @@ The QA environment is live at **https://trustify-notary.vercel.app**. The API ru
 | Notary | `trustify.notary@example.com` | `Trustify@123` |
 | Admin | `trustify.admin@example.com` | `Trustify@123` |
 
-> Payments go through a real PayOS checkout, and NFTs are minted on **Solana devnet** (test network).
+> The separate live app supports PayOS or a simulated checkout, depending on server configuration. It uses **Solana devnet** (test network).
 
 ## Tech stack
 
