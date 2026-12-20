@@ -1,24 +1,19 @@
-import React from 'react';
+import React, { lazy, Suspense } from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
+import Demo from './demo/Demo';
 import reportWebVitals from './reportWebVitals';
-import { BrowserRouter } from 'react-router-dom';
-import { Provider } from 'react-redux';
-import store from '../src/stores/store';
 
+// Loading the live module initializes Redux from the account cookies and localStorage.
+// Keep it out of the demo, even if the visitor has a signed-in tab.
+const offline = window.location.pathname === '/' && new URLSearchParams(window.location.search).has('offline');
+const LiveApp = lazy(() => import('./LiveApp'));
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <BrowserRouter>
-      <Provider store={store}>
-        <App />
-      </Provider>
-    </BrowserRouter>
+    <Suspense fallback={<p role="status">Đang mở Trustify…</p>}>
+      {offline ? <Demo /> : <LiveApp />}
+    </Suspense>
   </React.StrictMode>,
 );
-
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
