@@ -101,7 +101,7 @@ For live requests, set the backend URL in `.env` with `/v1` and no trailing slas
 REACT_APP_API_BASE_URL=http://localhost:3100/v1
 
 # Or use the hosted QA API
-REACT_APP_API_BASE_URL=https://trustify-api-ar4i.onrender.com/v1
+REACT_APP_API_BASE_URL=https://trustify-cloud.vercel.app/v1
 ```
 
 | Command | What it does |
